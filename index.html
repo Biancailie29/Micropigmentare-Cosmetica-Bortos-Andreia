@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bortos Andreia | Micropigmentare & Cosmetică de Lux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F1;
+    --off-white: #F5EFE8;
+    --rose-pale: #F2D9D5;
+    --rose-mid: #E8BFB8;
+    --rose-dark: #C9938A;
+    --gold: #C8A96A;
+    --gold-light: #E2CFA0;
+    --charcoal: #2C2320;
+    --warm-gray: #8A7A75;
+    --line: rgba(200,169,106,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    background: rgba(250,246,241,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.4s ease, box-shadow 0.4s ease;
+  }
+  nav.scrolled {
+    padding: 16px 48px;
+    box-shadow: 0 4px 40px rgba(44,35,32,0.06);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--charcoal);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+    z-index: 1100;
+  }
+  .hamburger span {
+    display: block;
+    width: 26px;
+    height: 1px;
+    background: var(--charcoal);
+    transition: all 0.35s cubic-bezier(0.77,0,0.175,1);
+    transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* ── MENU OVERLAY ── */
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--charcoal);
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+  .menu-overlay.open { opacity: 1; pointer-events: all; }
+
+  .menu-overlay a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease, color 0.3s;
+  }
+  .menu-overlay.open a {
+    opacity: 1; transform: translateY(0);
+  }
+  .menu-overlay a:hover { color: var(--gold-light); }
+  .menu-overlay a:nth-child(1) { transition-delay: 0.1s; }
+  .menu-overlay a:nth-child(2) { transition-delay: 0.15s; }
+  .menu-overlay a:nth-child(3) { transition-delay: 0.2s; }
+  .menu-overlay a:nth-child(4) { transition-delay: 0.25s; }
+  .menu-overlay a:nth-child(5) { transition-delay: 0.3s; }
+
+  .menu-contact {
+    position: absolute;
+    bottom: 48px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    color: var(--warm-gray);
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.5s ease 0.4s;
+  }
+  .menu-overlay.open .menu-contact { opacity: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 140px 32px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 20%, rgba(242,217,213,0.45) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(226,207,160,0.15) 0%, transparent 60%),
+      var(--cream);
+  }
+
+  .hero-ornament {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border: 1px solid rgba(200,169,106,0.12);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+    animation: spinSlow 60s linear infinite;
+  }
+  .hero-ornament::before {
+    content: '';
+    position: absolute;
+    inset: 30px;
+    border: 1px solid rgba(200,169,106,0.08);
+    border-radius: 50%;
+  }
+
+  @keyframes spinSlow { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  .award-badge {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .award-badge::before, .award-badge::after {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 9vw, 7.5rem);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    color: var(--charcoal);
+    position: relative;
+    animation: fadeUp 0.9s ease 0.35s both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose-dark);
+  }
+
+  .hero-sub {
+    font-family: 'Jost', sans-serif;
+    font-size: clamp(0.8rem, 1.8vw, 1rem);
+    font-weight: 300;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-top: 24px;
+    animation: fadeUp 0.9s ease 0.5s both;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--charcoal);
+    max-width: 540px;
+    margin: 32px auto 0;
+    line-height: 1.7;
+    opacity: 0.8;
+    animation: fadeUp 0.9s ease 0.65s both;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 16px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.9s ease 0.8s both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 40px;
+    background: var(--charcoal);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.77,0,0.175,1);
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(44,35,32,0.18); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 17px 40px;
+    border: 1px solid var(--charcoal);
+    color: var(--charcoal);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover {
+    background: var(--charcoal);
+    color: var(--cream);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    animation: fadeUp 1s ease 1.2s both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 32px; }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .section-title em { font-style: italic; color: var(--rose-dark); }
+
+  /* ── WHY ── */
+  .why {
+    background: var(--off-white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .why::before {
+    content: 'AB';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28vw;
+    font-weight: 300;
+    color: rgba(200,169,106,0.05);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  .why .section-label { justify-content: center; }
+  .why .section-label::before { display: none; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 48px;
+    max-width: 1000px;
+    margin: 56px auto 0;
+  }
+
+  .why-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+  }
+
+  .why-icon {
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+  }
+
+  .why-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .why-card p {
+    font-size: 0.88rem;
+    color: var(--warm-gray);
+    line-height: 1.8;
+    max-width: 220px;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 64px;
+  }
+
+  .services-intro {
+    font-size: 1rem;
+    color: var(--warm-gray);
+    line-height: 1.9;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--off-white);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: default;
+    border: 1px solid transparent;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--rose-dark), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { background: var(--cream); border-color: var(--line); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-card.featured {
+    background: var(--charcoal);
+    color: var(--cream);
+    grid-column: span 2;
+  }
+  .service-card.featured .service-price { color: var(--gold-light); }
+  .service-card.featured .service-desc { color: rgba(250,246,241,0.6); }
+  .service-card.featured .service-name { color: var(--cream); }
+
+  .service-cat {
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-size: 0.84rem;
+    color: var(--warm-gray);
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+
+  .service-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--charcoal);
+  }
+  .service-price sup { font-size: 1rem; vertical-align: super; }
+
+  .service-tag {
+    display: inline-block;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: rgba(200,169,106,0.15);
+    color: var(--gold);
+    padding: 4px 10px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  /* ── BEFORE/AFTER PLACEHOLDER ── */
+  .gallery {
+    background: var(--charcoal);
+    text-align: center;
+    padding: 100px 32px;
+  }
+
+  .gallery .section-label { justify-content: center; color: var(--gold-light); }
+  .gallery .section-label::before { background: var(--gold-light); }
+  .gallery .section-title { color: var(--cream); }
+  .gallery .section-title em { color: var(--gold-light); }
+
+  .gallery-placeholder {
+    max-width: 900px;
+    margin: 56px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .gallery-item {
+    aspect-ratio: 3/4;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,169,106,0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: rgba(250,246,241,0.2);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: background 0.3s;
+  }
+  .gallery-item:hover { background: rgba(255,255,255,0.07); }
+  .gallery-item-icon { font-size: 2rem; opacity: 0.3; }
+
+  .gallery-note {
+    margin-top: 32px;
+    font-size: 0.8rem;
+    color: rgba(250,246,241,0.35);
+    letter-spacing: 0.1em;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* ── PROCESS ── */
+  .process {
+    background: var(--rose-pale);
+    text-align: center;
+    padding: 100px 32px;
+  }
+  .process .section-label { justify-content: center; }
+  .process .section-label::before { display: none; }
+
+  .process-steps {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    max-width: 900px;
+    margin: 64px auto 0;
+    position: relative;
+    flex-wrap: wrap;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose-dark), transparent);
+    opacity: 0.4;
+  }
+
+  .process-step {
+    flex: 1;
+    min-width: 160px;
+    max-width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 0 20px;
+  }
+
+  .step-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid var(--rose-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--rose-dark);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  .step-desc {
+    font-size: 0.82rem;
+    color: var(--warm-gray);
+    line-height: 1.7;
+  }
+
+  /* ── AWARD ── */
+  .award-section {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 100px 32px;
+  }
+
+  .award-trophy {
+    font-size: 4rem;
+    margin-bottom: 24px;
+    display: block;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .award-section .section-title { margin-bottom: 16px; }
+
+  .award-text {
+    font-size: 0.95rem;
+    color: var(--warm-gray);
+    line-height: 1.9;
+    max-width: 560px;
+    margin: 0 auto 40px;
+  }
+
+  .award-highlight {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    padding: 16px 36px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--charcoal);
+  }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--charcoal) 0%, #3D2D28 100%);
+    text-align: center;
+    padding: 120px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(200,169,106,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 50%, rgba(242,217,213,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-section .section-label { justify-content: center; color: var(--gold-light); }
+  .cta-section .section-label::before { background: var(--gold-light); display: none; }
+
+  .cta-section .section-title { color: var(--cream); }
+  .cta-section .section-title em { color: var(--gold-light); }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: rgba(250,246,241,0.55);
+    max-width: 480px;
+    margin: 16px auto 48px;
+    line-height: 1.8;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 52px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--charcoal);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 8px 32px rgba(200,169,106,0.3);
+  }
+  .btn-gold:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(200,169,106,0.4);
+  }
+
+  .cta-secondary {
+    font-size: 0.82rem;
+    color: rgba(250,246,241,0.4);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── CONTACT / FOOTER ── */
+  .contact {
+    background: var(--off-white);
+    padding: 80px 32px;
+  }
+
+  .contact-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    margin-bottom: 32px;
+    line-height: 1.2;
+  }
+  .contact-info h2 em { font-style: italic; color: var(--rose-dark); }
+
+  .contact-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .contact-detail strong {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .contact-detail a, .contact-detail p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    text-decoration: none;
+    line-height: 1.5;
+  }
+  .contact-detail a:hover { color: var(--rose-dark); }
+
+  .contact-form-area h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+
+  .form-note {
+    font-size: 0.82rem;
+    color: var(--warm-gray);
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+
+  .form-group { margin-bottom: 16px; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--cream);
+    border: 1px solid rgba(200,169,106,0.2);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.3s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    width: 100%;
+    padding: 16px;
+    background: var(--charcoal);
+    color: var(--cream);
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--gold); color: var(--charcoal); }
+
+  /* ── FOOTER BAR ── */
+  footer {
+    background: var(--charcoal);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  footer p {
+    font-size: 0.75rem;
+    color: rgba(250,246,241,0.3);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 16px;
+  }
+
+  .footer-social a {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(250,246,241,0.4);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-social a:hover { color: var(--gold-light); }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+
+    .services-header { grid-template-columns: 1fr; }
+    .service-card.featured { grid-column: span 1; }
+    .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    .process-steps::before { display: none; }
+    footer { flex-direction: column; text-align: center; }
+    .gallery-placeholder { grid-template-columns: repeat(2, 1fr); }
+    .gallery-placeholder .gallery-item:last-child { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card.featured { grid-column: span 1; }
+    .gallery-placeholder { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Bortos <span>Andreia</span></a>
+  <button class="hamburger" id="hamburger" aria-label="Meniu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MENU OVERLAY -->
+<div class="menu-overlay" id="menuOverlay">
+  <a href="#servicii" onclick="closeMenu()">Servicii</a>
+  <a href="#lucrari" onclick="closeMenu()">Lucrări</a>
+  <a href="#proces" onclick="closeMenu()">Procesul meu</a>
+  <a href="#premii" onclick="closeMenu()">Premii</a>
+  <a href="#contact" onclick="closeMenu()">Contact & Programare</a>
+  <div class="menu-contact">0758 518 209 &nbsp;·&nbsp; Roman, Neamț</div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+
+  <div class="award-badge">
+    🏆 Champion Hairstroke Worlds 2025
+  </div>
+
+  <h1>
+    Frumusețea ta,<br>
+    <em>redefinită</em>
+  </h1>
+
+  <p class="hero-sub">Micropigmentare & Cosmetică de Lux · Roman, România</p>
+
+  <p class="hero-tagline">
+    Nu te machiem. Îți redăm trăsăturile naturale<br>
+    cu precizia unui artist și grija unui profesionist de top.
+  </p>
+
+  <div class="hero-cta-group">
+    <a href="tel:0758518209" class="btn-primary">
+      <span>☎ Programează-te acum</span>
+    </a>
+    <a href="#servicii" class="btn-outline">Descoperă serviciile</a>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="about">
+  <div class="section-label">De ce să alegi Andreia</div>
+  <h2 class="section-title reveal">Excelența nu e un accident.<br><em>Este un standard.</em></h2>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">🏆</div>
+      <h3>Premiată Internațional</h3>
+      <p>Campioană la Champion Hairstroke Worlds 2025 — recunoaștere globală a excelenței tehnice.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🎨</div>
+      <h3>Tehnici Exclusive</h3>
+      <p>Fir cu fir, Combo, Full Lips, Hairstroke — tehnici avansate adaptate fiecărei trăsături unice.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">✨</div>
+      <h3>Rezultate Naturale</h3>
+      <p>Nimeni nu va ști că ai fost la salon. Vor ști doar că arăți excepțional de bine.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🌿</div>
+      <h3>Produse Premium</h3>
+      <p>Pigmenți certificați, materiale de unică folosință, protocoale de siguranță de top.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servicii" style="padding: 100px 32px; background: var(--cream);">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="services-header reveal">
+      <div>
+        <div class="section-label">Servicii</div>
+        <h2 class="section-title">Ceea ce facem,<br><em>facem cu pasiune</em></h2>
+      </div>
+      <p class="services-intro">
+        Fiecare serviciu este personalizat pentru tine. Înainte de orice procedură, realizăm o consultație detaliată pentru a înțelege exact ce îți dorești — și cum să obținem rezultatul perfect.
+      </p>
+    </div>
+
+    <div class="services-grid reveal">
+
+      <!-- Featured -->
+      <div class="service-card featured">
+        <div class="service-cat">⭐ Serviciu Flagship</div>
+        <div class="service-name">Micropigmentare Sprâncene <span class="service-tag">Cel mai popular</span></div>
+        <div class="service-desc">Fir cu fir din aparat / Pudrare / Hibrid (Combo) — tehnică premiată internațional. Rezultat natural, durabil până la 3 ani. Include consultație, desen prealabil și ședință de retuș după 4-6 săptămâni.</div>
+        <div class="service-price">de la <sup>lei</sup>1.200</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-cat">Buze</div>
+        <div class="service-name">Micropigmentare Buze Full Lips</div>
+        <div class="service-desc">Contur, volum și culoare perfect definite. Dimineți fără creion de buze. Rezultat estetic impecabil pentru 1–2 ani.</div>
+        <div class="service-price">de la <sup>lei</sup>1.000</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-cat">Ochi</div>
+        <div class="service-name">Permanent Eyeliner</div>
+        <div class="service-desc">Linie perfectă zi și noapte. Finețe chirurgicală, aspect natural sau dramatic — după preferința ta.</div>
+        <div class="service-price">de la <sup>lei</sup>900</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-cat">Corecție & Reabilitare</div>
+        <div class="service-name">Corecție / Neutralizare / Scoatere Pigment Vechi</div>
+        <div class="service-desc">Salvăm lucrările nereușite de la alți saloane. Neutralizăm tonuri greșite și redăm naturalețea sprâncenelor tale.</div>
+        <div class="service-price">de la <sup>lei</sup>600</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-cat">Styling</div>
+        <div class="service-name">Stilizare Sprâncene — Pensat & Vopsit</div>
+        <div class="service-desc">Forma perfectă obținută prin pensare profesionistă, completată cu vopsit pentru definiție și profunzime maximă.</div>
+        <div class="service-price">de la <sup>lei</sup>120</div>
+      </div>
+
+      <!-- Treatments -->
+      <div class="service-card reveal">
+        <div class="service-cat">🌟 Tratamente Faciale</div>
+        <div class="service-name">Terapie Complexă Oxigenera Pro</div>
+        <div class="service-desc">Protocolul nostru de top pentru reînnoire celulară profundă. Antiage, depigmentare, iluminare — totul într-un singur tratament premium.</div>
+        <div class="service-price">de la <sup>lei</sup>450</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-cat">Îngrijire Specializată</div>
+        <div class="service-name">Mezoterapie Virtuală & Microneedling Ten/Decolteu</div>
+        <div class="service-desc">Stimularea naturală a colagenului pentru piele fermă, luminoasă și tânără, fără ac, fără timp de recuperare.</div>
+        <div class="service-price">de la <sup>lei</sup>350</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-cat">Ritual de Lux</div>
+        <div class="service-name">Terapie GOLD ✨</div>
+        <div class="service-desc">Tratamentul de aur literal — particule de aur 24K pentru anti-aging de excepție, strălucire intensă și restaurarea elasticității pielii.</div>
+        <div class="service-price">de la <sup>lei</sup>500</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-cat">Epilare</div>
+        <div class="service-name">Epilare cu Ceară de Unică Folosință ✨</div>
+        <div class="service-desc">Igiena maximă garantată. Ceară proaspătă pentru fiecare clientă, rezultate impecabile și piele mătăsoasă.</div>
+        <div class="service-price">de la <sup>lei</sup>80</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-cat">Evenimente Speciale</div>
+        <div class="service-name">Tratamente Faciale Mireasă</div>
+        <div class="service-desc">Protocoale dedicate zilei tale speciale. Piele perfectă în ziua nunții — pregătire completă pe parcursul mai multor ședințe.</div>
+        <div class="service-price">Pachet <sup>lei</sup>1.500+</div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top: 48px;" class="reveal">
+      <a href="tel:0758518209" class="btn-primary">
+        <span>Solicită ofertă personalizată</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE/AFTER -->
+<section class="gallery" id="lucrari">
+  <div class="section-label">Transformări reale</div>
+  <h2 class="section-title reveal">Înainte & <em>După</em></h2>
+
+  <div class="gallery-placeholder reveal">
+    <div class="gallery-item">
+      <div class="gallery-item-icon">🖼</div>
+      <span>Lucrare în curând</span>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-icon">🖼</div>
+      <span>Lucrare în curând</span>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-icon">🖼</div>
+      <span>Lucrare în curând</span>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-icon">🖼</div>
+      <span>Lucrare în curând</span>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-icon">🖼</div>
+      <span>Lucrare în curând</span>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-icon">🖼</div>
+      <span>Lucrare în curând</span>
+    </div>
+  </div>
+
+  <p class="gallery-note reveal">Fotografiile cu lucrările noastre vor fi adăugate în curând — revin!</p>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="proces">
+  <div class="section-label">Cum funcționează</div>
+  <h2 class="section-title reveal">Procesul tău,<br><em>pas cu pas</em></h2>
+  <p style="max-width:500px; margin: 16px auto 0; font-size:0.9rem; color: var(--warm-gray); line-height:1.8;" class="reveal">
+    De la prima ta întrebare până la ședința de retuș — ești îngrijită cu atenție la fiecare etapă.
+  </p>
+
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-title">Consultație</div>
+      <div class="step-desc">Discutăm despre ce îți dorești, analizăm trăsăturile și stabilim planul perfect.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-title">Design</div>
+      <div class="step-desc">Desenăm forma personalizată înainte de orice procedură. Tu aprobi totul.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-title">Procedura</div>
+      <div class="step-desc">Aplicăm tehnica selectată cu precizie și grijă maximă pentru confortul tău.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-title">Îngrijire & Retuș</div>
+      <div class="step-desc">Primești instrucțiuni complete. Revenești pentru retuș inclus după 4–6 săptămâni.</div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARD -->
+<section class="award-section" id="premii">
+  <span class="award-trophy">🏆</span>
+  <div class="section-label" style="justify-content:center;">Recunoaștere Mondială</div>
+  <h2 class="section-title reveal">Campioană <em>Mondială</em><br>Hairstroke 2025</h2>
+  <p class="award-text reveal">
+    <strong>Champion Hairstroke Worlds 2025</strong> — un titlu obținut prin ani de perfecționare, pasiune și dedicare totală față de meșteșugul micropigmentării. Tehnica noastră se numără printre cele mai bune din lume, iar fiecare sprânceană creată de Andreia poartă acest standard.
+  </p>
+  <div class="award-highlight reveal">
+    🏆 Champion Hairstroke Worlds 2025 · Bortos Andreia
+  </div>
+</section>
+
+<!-- REVIEWS SECTION -->
+<section id="recenzii" style="background: var(--off-white); padding: 100px 32px;">
+  <div style="max-width: 1060px; margin: 0 auto;">
+    <div style="text-align:center; margin-bottom: 64px;">
+      <div class="section-label" style="justify-content:center;">Experienta clientelor noastre</div>
+      <h2 class="section-title reveal">Ce spun ele<br><em>despre noi</em></h2>
+      <p style="font-size:0.9rem; color:var(--warm-gray); margin-top:12px; max-width:480px; margin-left:auto; margin-right:auto; line-height:1.8;" class="reveal">
+        Fiecare recenzie este o poveste reala. Lasa si tu experienta ta si ajuti alte femei sa faca pasul spre transformarea lor.
+      </p>
+    </div>
+    <div id="reviews-container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 24px; margin-bottom: 64px;">
+      <div class="review-card reveal">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">Andreia este o artista desavarsita. Sprancenele mele arata mai bine decat am visat vreodata - naturale, simetrice, perfecte. Nu am mai pus creion de 8 luni!</p>
+        <div class="review-author">
+          <div class="review-avatar">M</div>
+          <div><strong>Maria D.</strong><span>Micropigmentare Sprancene</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">Am venit cufrica, am plecat radiind. Andreia m-a linistit la fiecare pas, mi-a explicat tot si rezultatul a depasit orice asteptare. Buzele mele arata impecabil!</p>
+        <div class="review-author">
+          <div class="review-avatar">A</div>
+          <div><strong>Alina P.</strong><span>Micropigmentare Buze</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">Am incercat mai multe saloane, dar Andreia e pe alta planeta. Profesionalism, igiena perfecta si rezultat de campioana - pentru ca ea chiar este una!</p>
+        <div class="review-author">
+          <div class="review-avatar">I</div>
+          <div><strong>Ioana R.</strong><span>Permanent Eyeliner</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="background: var(--cream); border: 1px solid var(--line); padding: 48px; max-width: 680px; margin: 0 auto;" class="reveal">
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:300; margin-bottom:8px;">Lasa recenzia ta</h3>
+      <p style="font-size:0.83rem; color:var(--warm-gray); margin-bottom:28px; line-height:1.7;">Experienta ta conteaza. Ajuta si alte femei sa faca alegerea perfecta.</p>
+      <div style="margin-bottom:20px;">
+        <div style="font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:10px;">Nota ta</div>
+        <div id="star-picker" style="display:flex; gap:6px; font-size:2.2rem; cursor:pointer; color:#D4C4BC;">
+          <span class="star" data-val="1">&#9734;</span>
+          <span class="star" data-val="2">&#9734;</span>
+          <span class="star" data-val="3">&#9734;</span>
+          <span class="star" data-val="4">&#9734;</span>
+          <span class="star" data-val="5">&#9734;</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Numele tau</label>
+        <input type="text" id="rev-name" placeholder="Ex: Maria D.">
+      </div>
+      <div class="form-group" style="margin-top:16px;">
+        <label>Serviciu efectuat</label>
+        <select id="rev-service">
+          <option value="" disabled selected>Alege serviciul</option>
+          <option>Micropigmentare Sprancene</option>
+          <option>Micropigmentare Buze Full Lips</option>
+          <option>Permanent Eyeliner</option>
+          <option>Corectie / Scoatere Pigment Vechi</option>
+          <option>Stilizare Sprancene</option>
+          <option>Tratamente Faciale</option>
+          <option>Terapie Gold</option>
+          <option>Epilare cu Ceara</option>
+          <option>Tratamente Mireasa</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-top:16px;">
+        <label>Recenzia ta</label>
+        <textarea id="rev-text" rows="4" placeholder="Spune-ne cum a fost experienta ta..."></textarea>
+      </div>
+      <button id="rev-btn" onclick="submitReview()" style="width:100%; margin-top:16px; padding:16px; background:var(--charcoal); color:var(--cream); border:none; font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:400; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer; transition:all 0.3s;">
+        Publica recenzia
+      </button>
+      <p id="rev-confirm" style="display:none; text-align:center; margin-top:16px; font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--rose-dark); font-size:1.05rem;">
+        Multumim! Recenzia ta a fost adaugata. 🌸
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .review-card { background: var(--cream); border: 1px solid var(--line); padding: 32px; display: flex; flex-direction: column; gap: 16px; transition: transform 0.3s, box-shadow 0.3s; }
+  .review-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(44,35,32,0.07); }
+  .review-stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; }
+  .review-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; font-weight: 300; line-height: 1.75; color: var(--charcoal); flex: 1; }
+  .review-author { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .review-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--rose-pale); border: 1px solid var(--rose-mid); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 500; color: var(--rose-dark); flex-shrink: 0; }
+  .review-author strong { display: block; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; }
+  .review-author span { font-size: 0.72rem; color: var(--warm-gray); letter-spacing: 0.08em; }
+  .star { transition: color 0.15s; user-select: none; line-height: 1; }
+  .star.filled { color: var(--gold) !important; }
+</style>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <div class="section-label" style="justify-content:center;">Locuri limitate în fiecare lună</div>
+  <h2 class="section-title reveal" style="color:var(--cream);">Ești gata pentru<br><em>transformarea ta?</em></h2>
+  <p class="cta-sub reveal">
+    Nu mai amâna. Fiecare zi în care nu arăți cum îți dorești este o zi pierdută. Sună acum și rezervă-ți locul.
+  </p>
+  <div class="cta-actions reveal">
+    <a href="tel:0758518209" class="btn-gold">
+      ☎ Sună acum · 0758 518 209
+    </a>
+    <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center;">
+      <a href="https://www.facebook.com/p/Micropigmentare-Cosmetica-Bortos-Andreia-61557257105329/" target="_blank" class="btn-outline" style="border-color:rgba(250,246,241,0.25); color:rgba(250,246,241,0.55); font-size:0.75rem;">
+        📘 Facebook →
+      </a>
+      <a href="https://www.instagram.com/andreiabortos_micropigmentare/" target="_blank" class="btn-outline" style="border-color:rgba(250,246,241,0.25); color:rgba(250,246,241,0.55); font-size:0.75rem;">
+        📷 Instagram →
+      </a>
+    </div>
+    <p class="cta-secondary">Salon Chocolate · Str. Oituz bl. 8 parter · Roman, Neamț · 611656</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <h2>Vino să ne <em>cunoaștem</em></h2>
+
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail">
+          <strong>Adresă</strong>
+          <p>Str. Oituz bl. 8 parter<br>(Salon Chocolate)<br>Roman, Neamț, 611656</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail">
+          <strong>Telefon & WhatsApp</strong>
+          <a href="tel:0758518209">0758 518 209</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📘</div>
+        <div class="contact-detail">
+          <strong>Facebook</strong>
+          <a href="https://www.facebook.com/p/Micropigmentare-Cosmetica-Bortos-Andreia-61557257105329/" target="_blank">Micropigmentare & Cosmetica Bortos Andreia</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📷</div>
+        <div class="contact-detail">
+          <strong>Instagram</strong>
+          <a href="https://www.instagram.com/andreiabortos_micropigmentare/" target="_blank">@andreiabortos_micropigmentare</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-detail">
+          <strong>Program</strong>
+          <p>Luni–Sâmbătă: 09:00 – 19:00<br>Duminică: <em>Doar cu programare</em></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-area reveal">
+      <h3>Trimite un mesaj</h3>
+      <p class="form-note">Completează formularul și te contactăm în maximum 2 ore în zilele lucrătoare pentru a confirma programarea.</p>
+
+      <form onsubmit="handleForm(event)">
+        <div class="form-group">
+          <label>Numele tău</label>
+          <input type="text" placeholder="Maria Ionescu" required>
+        </div>
+        <div class="form-group">
+          <label>Telefon</label>
+          <input type="tel" placeholder="07XX XXX XXX" required>
+        </div>
+        <div class="form-group">
+          <label>Serviciu dorit</label>
+          <select required>
+            <option value="" disabled selected>Alege un serviciu</option>
+            <option>Micropigmentare Sprâncene</option>
+            <option>Micropigmentare Buze Full Lips</option>
+            <option>Permanent Eyeliner</option>
+            <option>Corecție / Scoatere Pigment Vechi</option>
+            <option>Stilizare Sprâncene</option>
+            <option>Tratamente Faciale</option>
+            <option>Terapie Gold</option>
+            <option>Epilare cu Ceară</option>
+            <option>Tratamente Mireasă</option>
+            <option>Altele / Consultație</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mesaj (opțional)</label>
+          <textarea placeholder="Spune-ne mai multe despre ce îți dorești..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Trimite cererea de programare</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Bortos Andreia · Micropigmentare & Cosmetică · Roman, Neamț</p>
+  <div class="footer-social">
+    <a href="https://www.facebook.com/p/Micropigmentare-Cosmetica-Bortos-Andreia-61557257105329/" target="_blank">Facebook</a>
+    <a href="https://www.instagram.com/andreiabortos_micropigmentare/" target="_blank">Instagram</a>
+    <a href="tel:0758518209">0758 518 209</a>
+  </div>
+</footer>
+
+<script>
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const menuOverlay = document.getElementById('menuOverlay');
+  let menuOpen = false;
+
+  hamburger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    hamburger.classList.toggle('open', menuOpen);
+    menuOverlay.classList.toggle('open', menuOpen);
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+  });
+
+  function closeMenu() {
+    menuOpen = false;
+    hamburger.classList.remove('open');
+    menuOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (Array.from(reveals).indexOf(entry.target) % 4));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form
+  function handleForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✓ Mesaj trimis! Te contactăm în curând.';
+    btn.style.background = '#C9938A';
+    btn.disabled = true;
+  }
+
+  // Star picker
+  var selectedStars = 0;
+  var starEls = document.querySelectorAll('.star');
+  function highlightStars(n) {
+    starEls.forEach(function(s) {
+      if (+s.dataset.val <= n) { s.classList.add('filled'); s.textContent = String.fromCharCode(9733); }
+      else { s.classList.remove('filled'); s.textContent = String.fromCharCode(9734); }
+    });
+  }
+  starEls.forEach(function(star) {
+    star.addEventListener('mouseover', function() { highlightStars(+star.dataset.val); });
+    star.addEventListener('mouseout', function() { highlightStars(selectedStars); });
+    star.addEventListener('click', function() { selectedStars = +star.dataset.val; highlightStars(selectedStars); });
+  });
+
+  function submitReview() {
+    var name = document.getElementById('rev-name').value.trim();
+    var service = document.getElementById('rev-service').value;
+    var text = document.getElementById('rev-text').value.trim();
+    if (!name || !service || !text || selectedStars === 0) {
+      alert('Te rugam completeaza toate campurile si acorda o nota.');
+      return;
+    }
+    var starsHtml = String.fromCharCode(9733).repeat(selectedStars) + String.fromCharCode(9734).repeat(5 - selectedStars);
+    var initial = name.charAt(0).toUpperCase();
+    var card = document.createElement('div');
+    card.className = 'review-card';
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    card.innerHTML = '<div class="review-stars">' + starsHtml + '</div><p class="review-text">' + text + '</p><div class="review-author"><div class="review-avatar">' + initial + '</div><div><strong>' + name + '</strong><span>' + service + '</span></div></div>';
+    document.getElementById('reviews-container').appendChild(card);
+    setTimeout(function() { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 50);
+    document.getElementById('rev-name').value = '';
+    document.getElementById('rev-service').selectedIndex = 0;
+    document.getElementById('rev-text').value = '';
+    selectedStars = 0;
+    highlightStars(0);
+    document.getElementById('rev-confirm').style.display = 'block';
+    document.getElementById('rev-btn').style.display = 'none';
+    setTimeout(function() {
+      document.getElementById('rev-confirm').style.display = 'none';
+      document.getElementById('rev-btn').style.display = 'block';
+    }, 4000);
+  }
+
+</script>
+
+</body>
+</html>
